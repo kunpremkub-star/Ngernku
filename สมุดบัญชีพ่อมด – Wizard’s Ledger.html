@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>สมุดบัญชีพ่อมด</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Sarabun:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#0d0a1f;--panel:#1a1432;--panel2:#241b45;--gold:#e0b84c;--gold2:#a8842a;--wine:#8a2433;--ink:#3b2a14;--tx:#efe6d0;--mut:#a99fc0;--inc:#6fcf97;--exp:#ef7b7b;--line:#3a2f63;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;color:var(--tx);font:16px/1.5 Sarabun,system-ui,sans-serif;background-color:var(--bg);background-image:radial-gradient(ellipse at 50% -10%,#33266b,#0d0a1f 62%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.55;background:radial-gradient(1.5px 1.5px at 12% 18%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 68% 8%,#ffe9a8 50%,transparent 52%),radial-gradient(1.5px 1.5px at 42% 74%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 88% 56%,#fff 50%,transparent 52%),radial-gradient(1px 1px at 25% 52%,#ffe9a8 50%,transparent 52%);background-size:320px 320px}
+.w{position:relative;max-width:720px;margin:0 auto;padding:16px 14px 110px}
+h1{font:700 27px/1.2 Cinzel,Sarabun,serif;color:var(--gold);margin:0;text-shadow:0 0 18px #e0b84c77}
+.sub{color:var(--mut);font:14px Cinzel,serif}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.st{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.st small{display:block;color:var(--mut);font-size:12px}.st b{font-size:17px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+h2{font:700 17px Sarabun,serif;color:var(--gold);margin:0 0 10px}
+.parch{background:linear-gradient(#f6ead0,#e6d2a0);color:var(--ink);border:2px solid #b08d3c;border-radius:6px 18px 6px 18px;box-shadow:inset 0 0 30px #b08d3c77,0 8px 24px #000a}
+.parch h2{color:#6b1d28;font-size:19px}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;padding:8px;border-radius:10px;border:1px solid #b08d3c;background:#fff8e6;color:var(--ink);font:600 15px Sarabun;cursor:pointer}
+.seg button.on{background:var(--wine);color:#fff;border-color:var(--wine)}
+.dk button{background:var(--panel2);color:var(--tx);border-color:var(--line)}
+.dk button.on{background:var(--gold);color:#2b1c05;border-color:var(--gold)}
+input,select{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #b08d3c;background:#fff8e6;color:var(--ink);font:16px Sarabun}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--wine);outline-offset:2px}
+.f{display:grid;gap:8px}.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.btn{padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(#f2d06f,#c49a30);color:#2b1c05;font:700 16px Sarabun;cursor:pointer;box-shadow:0 3px 10px #0006}
+.btn:active{transform:translateY(1px)}.sm{padding:10px 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{padding:6px 10px;border-radius:99px;border:1px dashed var(--wine);background:#fff3d6;color:var(--ink);font:600 14px Sarabun;cursor:pointer}
+.chip small{color:var(--wine)}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+li:last-child{border:0}
+.ic{font-size:22px}.mid{flex:1;min-width:0}.mid b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mid small{color:var(--mut)}
+.amt{font-weight:700;white-space:nowrap}.e{color:var(--exp)}.i{color:var(--inc)}
+.x{background:none;border:0;color:var(--mut);cursor:pointer;font-size:15px;padding:4px 6px}
+.bar{height:14px;border-radius:99px;background:#0d0a1f;border:1px solid var(--line);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#a8842a,#f2d06f);box-shadow:0 0 10px var(--gold);transition:width .5s}
+.vh,.vm,.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.vm{color:var(--mut);font-size:14px}.vm b{color:var(--gold)}
+.row{margin-top:10px}.row input{flex:1}
+.cbox{position:relative;height:280px}
+.empty{color:var(--mut);text-align:center;margin:10px 0}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:#120d29ee;backdrop-filter:blur(8px);border-top:1px solid var(--gold2);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:5}
+nav button{flex:1;background:none;border:0;color:var(--mut);font:600 12px Sarabun;padding:4px;cursor:pointer}
+nav button b{display:block;font-size:21px;font-weight:400}
+nav button.on{color:var(--gold)}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--wine);color:#fff;padding:9px 16px;border-radius:99px;border:1px solid var(--gold);opacity:0;pointer-events:none;transition:opacity .25s;z-index:9;white-space:nowrap}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>⚡ สมุดบัญชีพ่อมด</h1><div class="sub">Wizard’s Ledger</div>
+<div class="stats">
+<div class="st"><small>รายรับเดือนนี้</small><b id="sI" class="i"></b></div>
+<div class="st"><small>รายจ่ายเดือนนี้</small><b id="sE" class="e"></b></div>
+<div class="st"><small>คงเหลือ</small><b id="sB"></b></div>
+</div>
+
+<main id="pg-log" class="pg">
+<section class="card parch"><h2>📜 จดบัญชีวันนี้</h2>
+<div class="seg" id="typeSeg"><button data-t="e">💸 รายจ่าย</button><button data-t="i">💰 รายรับ</button></div>
+<div class="chips" id="quick"></div>
+<div class="f">
+<input id="amt" type="number" inputmode="decimal" min="0" placeholder="จำนวนเงิน (บาท)">
+<select id="cat"></select>
+<input id="note" maxlength="60" placeholder="โน้ตสั้นๆ เช่น วันนี้ใช้อะไรไป">
+<button class="btn" id="add">🪶 บันทึกลงม้วนหนังสือ</button>
+</div></section>
+<section class="card"><h2>📖 รายการล่าสุด <span id="tt" class="e" style="font-weight:400;font-size:14px"></span></h2><ul id="list"></ul></section>
+</main>
+
+<main id="pg-vault" class="pg" hidden>
+<section class="card"><h2>🏦 ห้องนิรภัยการออม <span style="float:right;font-weight:400;font-size:14px;color:var(--tx)">รวม <b id="vt"></b></span></h2><p class="empty" style="margin:0" id="tip"></p></section>
+<div id="vaults"></div>
+<section class="card parch"><h2>➕ เปิดห้องนิรภัยใหม่</h2>
+<div class="r2"><input id="vn" maxlength="40" placeholder="ชื่อกระปุก"><input id="vg" type="number" inputmode="decimal" placeholder="เป้าหมาย (บาท)"></div>
+<button class="btn" id="vadd" style="margin-top:8px;width:100%">เปิดห้องนิรภัย</button></section>
+</main>
+
+<main id="pg-stats" class="pg" hidden>
+<section class="card"><h2>🔭 สัดส่วนรายจ่ายเดือนนี้</h2><div id="pieBox" class="cbox"><canvas id="pie"></canvas></div><p id="noPie" class="empty">ยังไม่มีรายจ่ายเดือนนี้ ลองจดรายการแรกดูนะ</p></section>
+<div class="seg dk" id="rangeSeg"><button data-r="d" class="on">รายวัน (เดือนนี้)</button><button data-r="m">รายเดือน (6 เดือน)</button></div>
+<section class="card"><h2>⚖️ รายรับ vs รายจ่าย</h2><div class="cbox"><canvas id="bar"></canvas></div></section>
+<section class="card"><h2>🪙 ยอดเงินออมสะสม</h2><div class="cbox"><canvas id="sav"></canvas></div></section>
+</main>
+</div>
+
+<nav>
+<button data-tab="log" class="on"><b>📜</b>สมุดบันทึก</button>
+<button data-tab="vault"><b>🏦</b>ห้องนิรภัย</button>
+<button data-tab="stats"><b>🔭</b>หอคอยดูดาว</button>
+</nav>
+<div id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CATS={
+ e:{shop:['🛍️','ตรอกไดแอกอน','ช้อปปิ้ง/ของใช้','#c084fc'],food:['🍺','ร้านหม้อใหญ่รั่ว','อาหาร/เครื่องดื่ม','#f59e0b'],ride:['🚂','รถด่วนฮอกวอตส์','เดินทาง','#38bdf8'],bill:['🏦','ตู้เซฟกริงกอตส์','บิล/ค่าใช้จ่ายประจำ','#f87171']},
+ i:{owl:['🦉','นกฮูกนำโชค','เงินเดือน/รายได้หลัก'],side:['🍻','งานพิเศษที่ฮอกส์มี้ด','ฟรีแลนซ์/รายได้เสริม']}
+};
+const QUICK=[['☕','กาแฟ',60,'food'],['🍜','ค่าอาหาร',80,'food'],['🚇','ค่าเดินทาง',40,'ride'],['🛒','ของใช้',150,'shop'],['💡','ค่าน้ำไฟ',500,'bill']];
+const TH=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const KEY='wizledger1';
+let S={tx:[],dep:[],vaults:[{id:1,icon:'🪄',name:'ไม้กายสิทธิ์ฉุกเฉิน (เงินสำรอง)',goal:30000},{id:2,icon:'🧳',name:'ทริปฮอกส์มี้ด (เป้าหมายระยะสั้น)',goal:5000}]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>ymd(new Date()),ym=()=>today().slice(0,7);
+const fmt=n=>(n<0?'−':'')+'฿'+Math.abs(Math.round(n)).toLocaleString('th-TH');
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const tot=a=>a.reduce((s,x)=>s+x.a,0);
+let type='e',range='d',tm,ch={};
+
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1900)}
+function setType(t){type=t;$$('#typeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t==t));
+ $('#cat').innerHTML=Object.entries(CATS[t]).map(([k,v])=>`<option value="${k}">${v[0]} ${v[1]} (${v[2]})</option>`).join('')}
+function tab(n){$$('.pg').forEach(p=>p.hidden=p.id!='pg-'+n);$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab==n));if(n=='stats')renderCharts();scrollTo(0,0)}
+
+function add(){const a=parseFloat($('#amt').value);if(!(a>0))return toast('ใส่จำนวนเงินก่อนนะ 🪄');
+ S.tx.push({id:uid(),t:type,a,c:$('#cat').value,n:$('#note').value.trim(),d:today()});save();
+ $('#amt').value='';$('#note').value='';toast(type=='e'?'✨ จดรายจ่ายลงม้วนหนังสือแล้ว':'✨ เหรียญทองเข้ากระเป๋าแล้ว');render();$('#amt').focus()}
+
+function render(){
+ const m=S.tx.filter(x=>x.d.startsWith(ym())),inc=tot(m.filter(x=>x.t=='i')),exp=tot(m.filter(x=>x.t=='e'));
+ $('#sI').textContent=fmt(inc);$('#sE').textContent=fmt(exp);$('#sB').textContent=fmt(inc-exp);$('#sB').className=inc-exp<0?'e':'i';
+ const td=today();$('#tt').textContent='วันนี้ใช้ไป '+fmt(tot(S.tx.filter(x=>x.d==td&&x.t=='e')));
+ const rows=[...S.tx].reverse().sort((a,b)=>b.d.localeCompare(a.d)).slice(0,15);
+ $('#list').innerHTML=rows.length?rows.map(x=>{const c=CATS[x.t][x.c]||['❔',x.c];const dl=x.d==td?'วันนี้':(+x.d.slice(8))+' '+TH[+x.d.slice(5,7)-1];
+  return `<li><span class="ic">${c[0]}</span><div class="mid"><b>${esc(x.n||c[1])}</b><small>${dl} · ${c[1]}</small></div><span class="amt ${x.t}">${x.t=='e'?'−':'+'}${fmt(x.a)}</span><button class="x" data-del="${x.id}" aria-label="ลบรายการ">✕</button></li>`}).join(''):'<p class="empty">ยังไม่มีรายการ เริ่มจดรายการแรกได้เลย</p>';
+ $('#vt').textContent=fmt(tot(S.dep));
+ $('#tip').textContent=inc>0?'💡 ออมก่อนใช้: 10% ของรายรับเดือนนี้ ≈ '+fmt(inc*.1):'💡 เคล็ดลับ: ออมก่อนใช้ เริ่มจาก 10% ของรายรับ';
+ $('#vaults').innerHTML=S.vaults.map(v=>{const s=tot(S.dep.filter(d=>d.v==v.id)),p=Math.min(100,Math.round(s/v.goal*100));
+  return `<div class="card"><div class="vh"><b>${v.icon} ${esc(v.name)}</b><button class="x" data-vdel="${v.id}" aria-label="ลบกระปุก">✕</button></div><div class="bar"><i style="width:${p}%"></i></div><div class="vm"><span>${fmt(s)} / ${fmt(v.goal)}</span><b>${p}%${p>=100?' 🎉 สำเร็จแล้ว':''}</b></div><div class="row"><input type="number" inputmode="decimal" min="0" placeholder="ฝากเพิ่ม (บาท)" id="dp${v.id}"><button class="btn sm" data-dep="${v.id}">ฝาก</button></div></div>`}).join('')||'<p class="empty">ยังไม่มีกระปุก เปิดห้องนิรภัยใบแรกด้านล่างได้เลย</p>';
+ if(!$('#pg-stats').hidden)renderCharts()}
+
+function series(){const n=new Date(),K=[],L=[];
+ if(range=='d')for(let i=1;i<=n.getDate();i++){K.push(ymd(new Date(n.getFullYear(),n.getMonth(),i)));L.push(i)}
+ else for(let i=5;i>=0;i--){const d=new Date(n.getFullYear(),n.getMonth()-i,1);K.push(d.getFullYear()+'-'+pad(d.getMonth()+1));L.push(TH[d.getMonth()])}
+ const kk=d=>range=='d'?d:d.slice(0,7),sm=t=>K.map(k=>tot(S.tx.filter(x=>x.t==t&&kk(x.d)==k)));
+ return{L,inc:sm('i'),exp:sm('e'),sav:K.map(k=>tot(S.dep.filter(x=>kk(x.d)<=k)))}}
+
+function draw(id,cfg){if(ch[id])ch[id].destroy();ch[id]=new Chart($('#'+id),cfg)}
+function renderCharts(){if(!window.Chart)return;
+ Chart.defaults.color='#b9afd4';Chart.defaults.font.family='Sarabun,sans-serif';
+ const ks=Object.keys(CATS.e),vals=ks.map(k=>tot(S.tx.filter(x=>x.t=='e'&&x.c==k&&x.d.startsWith(ym())))),has=vals.some(v=>v>0);
+ $('#pieBox').hidden=!has;$('#noPie').hidden=has;
+ if(has)draw('pie',{type:'doughnut',data:{labels:ks.map(k=>CATS.e[k][0]+' '+CATS.e[k][1]),datasets:[{data:vals,backgroundColor:ks.map(k=>CATS.e[k][3]),borderColor:'#1a1432',borderWidth:3}]},options:{maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom'}}}});
+ const s=series(),o={maintainAspectRatio:false,scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:'#3a2f6377'}}},plugins:{legend:{position:'bottom'}}};
+ draw('bar',{type:'bar',data:{labels:s.L,datasets:[{label:'รายรับ',data:s.inc,backgroundColor:'#6fcf97',borderRadius:4},{label:'รายจ่าย',data:s.exp,backgroundColor:'#ef7b7b',borderRadius:4}]},options:o});
+ draw('sav',{type:'bar',data:{labels:s.L,datasets:[{label:'เงินออมสะสม',data:s.sav,backgroundColor:'#e0b84c',borderRadius:4}]},options:o})}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const D=b.dataset;
+ if(D.t)setType(D.t);
+ else if(D.tab)tab(D.tab);
+ else if(D.r){range=D.r;$$('#rangeSeg button').forEach(x=>x.classList.toggle('on',x==b));renderCharts()}
+ else if(D.q!=null){const q=QUICK[D.q];setType('e');$('#cat').value=q[3];$('#note').value=q[1];$('#amt').value=q[2];$('#amt').focus();$('#amt').select();toast('ปรับจำนวนเงินแล้วกดบันทึกได้เลย')}
+ else if(D.del){S.tx=S.tx.filter(x=>x.id!=D.del);save();render()}
+ else if(D.dep){const a=parseFloat($('#dp'+D.dep).value);if(!(a>0))return toast('ใส่จำนวนที่จะฝากก่อนนะ');S.dep.push({v:D.dep,a,d:today()});save();toast('🪙 เหรียญตกลงห้องนิรภัยแล้ว');render()}
+ else if(D.vdel){if(b.textContent!='ลบ?'){b.textContent='ลบ?';setTimeout(()=>b.textContent='✕',2500);return}
+  S.vaults=S.vaults.filter(v=>v.id!=D.vdel);S.dep=S.dep.filter(d=>d.v!=D.vdel);save();render()}
+ else if(b.id=='add')add();
+ else if(b.id=='vadd'){const n=$('#vn').value.trim(),g=parseFloat($('#vg').value);if(!n||!(g>0))return toast('ใส่ชื่อและเป้าหมายก่อนนะ');
+  S.vaults.push({id:Date.now(),icon:'🏺',name:n,goal:g});save();$('#vn').value=$('#vg').value='';toast('🔐 เปิดห้องนิรภัยใหม่แล้ว');render()}});
+$('#amt').onkeydown=$('#note').onkeydown=e=>{if(e.key=='Enter')add()};
+
+$('#quick').innerHTML=QUICK.map((q,i)=>`<button class="chip" data-q="${i}">${q[0]} ${q[1]} <small>${q[2]}</small></button>`).join('');
+setType('e');render();
+</script>
+</body>
+</html>
